@@ -1,0 +1,158 @@
+info:
+  name: GetUsersRecommendations
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{BASE_URL}}/recommendations/batch?page=1&limit=2"
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: limit
+      value: "2"
+      type: query
+  auth: inherit
+
+runtime:
+  variables:
+    - name: BASE_URL
+      value: http://127.0.0.1:8000
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200"
+    request:
+      url: "{{BASE_URL}}/recommendations/batch?page=1&limit=2"
+      method: GET
+      params:
+        - name: page
+          value: "1"
+          type: query
+        - name: limit
+          value: "2"
+          type: query
+    response:
+      status: 200
+      statusText: OK
+      headers:
+        - name: server
+          value: Fiber
+        - name: date
+          value: Tue, 14 Apr 2026 10:13:36 GMT
+        - name: content-type
+          value: application/json
+        - name: content-length
+          value: "1488"
+        - name: x-ratelimit-limit
+          value: "20"
+        - name: x-ratelimit-remaining
+          value: "18"
+        - name: x-ratelimit-reset
+          value: "51"
+      body:
+        type: json
+        data: |-
+          {
+            "page": 1,
+            "limit": 2,
+            "total_users": 20,
+            "results": [
+              {
+                "user_id": 1,
+                "recommendations": [
+                  {
+                    "content_id": 2,
+                    "title": "Content 002",
+                    "genre": "drama",
+                    "popularity_score": 442.05876014812685,
+                    "score": 176.92762530863357
+                  },
+                  {
+                    "content_id": 4,
+                    "title": "Content 004",
+                    "genre": "thriller",
+                    "popularity_score": 196.7964836021469,
+                    "score": 78.8212103944865
+                  },
+                  {
+                    "content_id": 6,
+                    "title": "Content 006",
+                    "genre": "romance",
+                    "popularity_score": 121.8149518345399,
+                    "score": 48.82803087669983
+                  },
+                  {
+                    "content_id": 8,
+                    "title": "Content 008",
+                    "genre": "action",
+                    "popularity_score": 86.97785599322705,
+                    "score": 35.013548701508746
+                  },
+                  {
+                    "content_id": 9,
+                    "title": "Content 009",
+                    "genre": "drama",
+                    "popularity_score": 76.18269838903433,
+                    "score": 30.57784813838849
+                  }
+                ],
+                "status": "success"
+              },
+              {
+                "user_id": 2,
+                "recommendations": [
+                  {
+                    "content_id": 3,
+                    "title": "Content 003",
+                    "genre": "comedy",
+                    "popularity_score": 273.5257659616854,
+                    "score": 109.51837341298977
+                  },
+                  {
+                    "content_id": 4,
+                    "title": "Content 004",
+                    "genre": "thriller",
+                    "popularity_score": 196.7964836021469,
+                    "score": 78.82020094032525
+                  },
+                  {
+                    "content_id": 5,
+                    "title": "Content 005",
+                    "genre": "documentary",
+                    "popularity_score": 151.88024024155007,
+                    "score": 60.85755266011134
+                  },
+                  {
+                    "content_id": 6,
+                    "title": "Content 006",
+                    "genre": "romance",
+                    "popularity_score": 121.8149518345399,
+                    "score": 48.8275173176921
+                  },
+                  {
+                    "content_id": 7,
+                    "title": "Content 007",
+                    "genre": "sci-fi",
+                    "popularity_score": 100.76431464079417,
+                    "score": 40.405946811010935
+                  }
+                ],
+                "status": "success"
+              }
+            ],
+            "summary": {
+              "success_count": 2,
+              "failed_count": 0,
+              "processing_time_ms": 7
+            },
+            "metadata": {
+              "generated_at": "2026-04-14T10:13:37.2837607Z"
+            }
+          }

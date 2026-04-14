@@ -1,0 +1,4 @@
+name: content-recommended-bruno
+variables:
+  - name: BASE_URL
+    value: http://localhost:8000
